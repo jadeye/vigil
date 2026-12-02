@@ -184,7 +184,7 @@ services:
       # a password (per install, minted by scripts/lib.sh ensure_redis_password),
       # so a process that reaches the port gets NOAUTH, not the ARQ queue and
       # the session store. An empty requirepass would mean no auth, hence `:?`.
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:16379:6379"
     volumes:
       - redis_data:/data
     environment:
@@ -1013,7 +1013,7 @@ services:
       # empty client.allowed_origins keeps web pages from reading its answers
       # or sending it JSON; loopback origins always pass. The UI at
       # http://localhost:8080 takes the same password.
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18088:8080"
     environment:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
